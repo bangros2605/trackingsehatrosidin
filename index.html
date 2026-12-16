@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>60 Hari Hidup Lebih Sehat</title>
+<style>
+  :root { --orange:#f28c28; --green:#21865a; --ink:#24312b; --muted:#66736c; --bg:#f5f7f4; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Arial, sans-serif; background:var(--bg); color:var(--ink); }
+  .wrap { max-width:760px; margin:auto; padding:22px 16px 40px; }
+  header { background:linear-gradient(135deg,#f28c28,#f6b45e); color:#fff; padding:25px; border-radius:20px; }
+  h1 { margin:0 0 8px; font-size:27px; }
+  header p { margin:0; line-height:1.5; }
+  .card { background:#fff; border-radius:16px; padding:18px; margin-top:16px; box-shadow:0 4px 18px #1c33200d; }
+  h2 { font-size:18px; margin:0 0 14px; }
+  .stats { display:grid; grid-template-columns:repeat(3,1fr); gap:9px; margin-top:15px; }
+  .stat { background:#ffffff26; border:1px solid #ffffff55; padding:10px; border-radius:12px; }
+  .stat b { display:block; font-size:19px; margin-bottom:3px; }
+  .stat small { opacity:.95; }
+  .muted { color:var(--muted); font-size:13px; line-height:1.5; }
+  .progress { height:10px; background:#e9eee9; border-radius:20px; overflow:hidden; margin:10px 0; }
+  .bar { height:100%; width:0; background:var(--green); transition:width .2s; }
+  .habit { display:flex; gap:11px; align-items:flex-start; padding:12px 0; border-bottom:1px solid #edf0ed; }
+  .habit:last-child { border:0; }
+  input[type=checkbox] { width:20px; height:20px; accent-color:var(--green); flex:none; margin-top:1px; }
+  label { line-height:1.4; cursor:pointer; }
+  .dayrow { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  select, button { font:inherit; border-radius:10px; padding:11px 12px; border:1px solid #d9e0da; background:#fff; color:var(--ink); }
+  select { flex:1; min-width:170px; }
+  button { cursor:pointer; border:0; background:var(--green); color:white; font-weight:700; }
+  button.secondary { background:#edf2ee; color:#34463b; }
+  .phase { border-left:4px solid var(--orange); padding:8px 0 8px 13px; margin:12px 0; }
+  .phase b { display:block; margin-bottom:4px; }
+  .actions { display:flex; gap:9px; flex-wrap:wrap; margin-top:12px; }
+  footer { text-align:center; color:var(--muted); font-size:12px; padding:20px 8px; }
+  @media(max-width:480px){ .stats{grid-template-columns:1fr 1fr;} h1{font-size:23px;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>60 Hari Hidup Lebih Sehat</h1>
+    <p>Pelacak kebiasaan sederhana. Fokus pada makan teratur, gerak harian, tidur, dan konsistensi—bukan perubahan ekstrem.</p>
+    <div class="stats">
+      <div class="stat"><b id="dayNum">Hari 1</b><small>Hari program</small></div>
+      <div class="stat"><b id="count">0/7</b><small>Kebiasaan hari ini</small></div>
+      <div class="stat"><b id="percent">0%</b><small>Konsistensi hari ini</small></div>
+    </div>
+  </header>
+
+  <section class="card">
+    <h2>Pilih hari program</h2>
+    <div class="dayrow">
+      <select id="daySelect" aria-label="Pilih hari"></select>
+      <button class="secondary" id="todayBtn">Hari ini</button>
+    </div>
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <p class="muted" id="phaseText">Tahap adaptasi: mulai dari langkah kecil.</p>
+  </section>
+
+  <section class="card">
+    <h2>Checklist kebiasaan harian</h2>
+    <div id="habits"></div>
+    <p class="muted">Centang yang sudah dilakukan. Tidak apa-apa jika belum semuanya—lanjutkan lagi besok.</p>
+    <div class="actions">
+      <button id="clearBtn" class="secondary">Kosongkan hari ini</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Panduan 60 hari</h2>
+    <div class="phase"><b>Hari 1–14 · Adaptasi</b><span class="muted">Mulai jalan santai 10–15 menit, makan teratur, dan jeda dari duduk lama.</span></div>
+    <div class="phase"><b>Hari 15–30 · Bangun rutinitas</b><span class="muted">Tambah waktu berjalan secara bertahap dan coba latihan kekuatan ringan 2 kali seminggu.</span></div>
+    <div class="phase"><b>Hari 31–45 · Tingkatkan kebugaran</b><span class="muted">Sesuaikan aktivitas dengan kemampuan. Sisipkan peregangan dan aktivitas menyenangkan.</span></div>
+    <div class="phase"><b>Hari 46–60 · Jaga konsistensi</b><span class="muted">Pertahankan kebiasaan yang terasa cocok dan rencanakan kelanjutannya.</span></div>
+  </section>
+
+  <section class="card">
+    <h2>Catatan hari ini</h2>
+    <textarea id="notes" rows="4" style="width:100%;padding:12px;border:1px solid #d9e0da;border-radius:10px;font:inherit;resize:vertical" placeholder="Contoh: jalan sore 15 menit, makan bersama keluarga, tidur lebih awal..."></textarea>
+    <p class="muted">Catatan tersimpan otomatis di browser pada perangkat ini.</p>
+  </section>
+
+  <footer>Program ini adalah pelacak kebiasaan umum, bukan diagnosis atau rencana medis. Mulai perlahan, hindari diet ekstrem, dan minta saran tenaga kesehatan bila memiliki kondisi medis atau merasa tidak sehat saat beraktivitas.</footer>
+</div>
+<script>
+const habitList = [
+  "Minum air putih secara teratur",
+  "Makan teratur dan seimbang",
+  "Mengonsumsi sayur dan buah",
+  "Berjalan atau bergerak sesuai kemampuan",
+  "Mengurangi minuman manis",
+  "Mengambil jeda dari duduk terlalu lama",
+  "Menjaga waktu tidur yang cukup"
+];
+const select = document.getElementById('daySelect');
+for(let i=1;i<=60;i++){ const o=document.createElement('option'); o.value=i; o.textContent=`Hari ${i}`; select.appendChild(o); }
+let currentDay=1;
+const storageKey='healthy60_v1';
+let data={};
+try { data=JSON.parse(localStorage.getItem(storageKey)||'{}')||{}; } catch(e) { data={}; }
+function save(){ try{localStorage.setItem(storageKey,JSON.stringify(data));}catch(e){} }
+function dayData(){ if(!data[currentDay]) data[currentDay]={checks:[],notes:''}; return data[currentDay]; }
+function phase(day){
+ if(day<=14) return 'Tahap adaptasi: mulai dari langkah kecil.';
+ if(day<=30) return 'Tahap membangun rutinitas: tambah aktivitas secara bertahap.';
+ if(day<=45) return 'Tahap kebugaran: pertahankan kebiasaan yang nyaman.';
+ return 'Tahap konsistensi: siapkan kebiasaan untuk jangka panjang.';
+}
+function render(){
+ select.value=currentDay;
+ document.getElementById('dayNum').textContent='Hari '+currentDay;
+ document.getElementById('phaseText').textContent=phase(currentDay);
+ const d=dayData(), root=document.getElementById('habits'); root.innerHTML='';
+ habitList.forEach((item,i)=>{
+   const row=document.createElement('div'); row.className='habit';
+   const cb=document.createElement('input'); cb.type='checkbox'; cb.id='h'+i; cb.checked=d.checks.includes(i);
+   cb.addEventListener('change',()=>{ const checks=dayData().checks; data[currentDay].checks=cb.checked?[...new Set([...checks,i])]:checks.filter(x=>x!==i); save(); renderStats(); });
+   const label=document.createElement('label'); label.htmlFor='h'+i; label.textContent=item;
+   row.append(cb,label); root.append(row);
+ });
+ document.getElementById('notes').value=d.notes||'';
+ renderStats();
+}
+function renderStats(){
+ const n=dayData().checks.length, pct=Math.round(n/7*100);
+ document.getElementById('count').textContent=n+'/7';
+ document.getElementById('percent').textContent=pct+'%';
+ document.getElementById('bar').style.width=pct+'%';
+}
+select.addEventListener('change',()=>{currentDay=Number(select.value);render();});
+document.getElementById('todayBtn').addEventListener('click',()=>{currentDay=1;render();});
+document.getElementById('clearBtn').addEventListener('click',()=>{data[currentDay]={checks:[],notes:dayData().notes||''};save();render();});
+document.getElementById('notes').addEventListener('input',e=>{dayData().notes=e.target.value;save();});
+render();
+</script>
+</body>
+</html>
